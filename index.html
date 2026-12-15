@@ -27,6 +27,14 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;back
   var APP = 'https://script.google.com/macros/s/AKfycbzGWjLPwOdTGg8nPxQp7cXfPr6F_cssj9t-Hs4IJy_M3UDjoiXgTyFsexmlcJnXj2fL/exec';
   var KEY = 'dtl_me';
   var q = new URLSearchParams(location.search);
+  var NEW = 'https://dot-trail.github.io/log/';
+  var icon = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  if (!icon) {
+    try { if (!q.get('me') && !q.get('share')) { var saved = localStorage.getItem(KEY); if (saved) q.set('me', saved); } } catch (e) {}
+    var qs = q.toString();
+    location.replace(NEW + (qs ? '?' + qs : ''));
+    return;
+  }
   var me = q.get('me') || '';
   var share = q.get('share') || '';
   try {
